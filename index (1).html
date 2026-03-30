@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shiksha Anand Class – Pharmacy Notes & Study Material</title>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --saffron: #e8670a;
+      --saffron-light: #ff8c3a;
+      --saffron-pale: #fff3eb;
+      --navy: #0d1f3c;
+      --navy-mid: #1a3260;
+      --white: #ffffff;
+      --bg: #fafaf8;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --green: #16a34a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Josefin Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--saffron);
+      color: var(--white);
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 0.4rem 1rem;
+      letter-spacing: 1px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--navy);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+    .logo {
+      font-family: 'Lora', serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      font-weight: 600;
+    }
+    .logo span { color: var(--saffron-light); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: #9db4d4;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--saffron);
+      color: var(--white) !important;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 50%, #0f3460 100%);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(232,103,10,0.08) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid var(--saffron);
+      color: var(--saffron-light);
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.5s ease both;
+    }
+    .hero h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--white);
+      line-height: 1.2;
+      max-width: 650px;
+      margin: 0 auto 1rem;
+      animation: fadeUp 0.5s 0.1s ease both;
+    }
+    .hero h1 em { color: var(--saffron-light); font-style: italic; }
+    .hero p {
+      color: #8faec8;
+      font-size: 0.95rem;
+      max-width: 480px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.5s 0.3s ease both;
+    }
+    .btn {
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+    .btn-saffron { background: var(--saffron); color: var(--white); }
+    .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.4); }
+
+    /* ── AD SLOT ── */
+    .ad-slot {
+      background: var(--white);
+      border: 2px dashed #e0c9a6;
+      border-radius: 6px;
+      padding: 1rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin: 1.5rem auto;
+      max-width: 900px;
+    }
+    .ad-slot strong { color: var(--saffron); display: block; margin-bottom: 0.3rem; font-size: 0.8rem; }
+
+    /* ── SECTION WRAPPER ── */
+    .section { padding: 4rem 2rem; max-width: 1000px; margin: 0 auto; }
+    .sec-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--saffron-pale);
+      color: var(--saffron);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      margin-bottom: 0.8rem;
+    }
+    .sec-title {
+      font-family: 'Lora', serif;
+      font-size: 1.9rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .sec-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 2.5rem; line-height: 1.7; }
+
+    /* ── NOTES CARDS (SELL) ── */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+    .note-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .note-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+    .note-card-top {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      padding: 1.5rem;
+      position: relative;
+    }
+    .note-emoji { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+    .note-card-top h3 { color: var(--white); font-size: 1rem; font-weight: 700; }
+    .note-card-top p { color: #8faec8; font-size: 0.78rem; margin-top: 0.3rem; }
+    .note-badge {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: var(--saffron);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+      letter-spacing: 1px;
+    }
+    .note-card-bottom { padding: 1.2rem; }
+    .note-features { list-style: none; margin-bottom: 1rem; }
+    .note-features li {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 0.25rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .note-features li::before { content: '✓'; color: var(--green); font-weight: 700; }
+    .note-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .note-price {
+      font-family: 'Lora', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .note-price span { font-size: 0.75rem; color: var(--muted); font-family: 'Josefin Sans', sans-serif; text-decoration: line-through; margin-left: 0.3rem; }
+    .buy-btn {
+      background: var(--saffron);
+      color: var(--white);
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .buy-btn:hover { background: #c85500; }
+
+    /* ── FREE NOTES (VIEW ONLY) ── */
+    .free-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .free-item {
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      gap: 1rem;
+      transition: border-color 0.2s;
+    }
+    .free-item:hover { border-color: var(--saffron); }
+    .free-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .free-info { flex: 1; }
+    .free-info h4 { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+    .free-info p { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+    .free-tag {
+      background: #dcfce7;
+      color: var(--green);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .view-only-btn {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 0.45rem 1rem;
+      border-radius: 4px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .view-only-btn:hover { background: var(--navy-mid); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* ── DONATE ── */
+    .donate-wrap {
+      background: var(--navy);
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .donate-wrap::after {
+      content: '🙏';
+      position: absolute;
+      font-size: 10rem;
+      opacity: 0.05;
+      right: -1rem;
+      bottom: -2rem;
+    }
+    .donate-wrap h2 {
+      font-family: 'Lora', serif;
+      color: var(--white);
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .donate-wrap p { color: #8faec8; font-size: 0.88rem; max-width: 440px; margin: 0 auto 2rem; line-height: 1.8; }
+    .donate-cards {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .donate-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      min-width: 130px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .donate-card:hover { background: rgba(232,103,10,0.2); border-color: var(--saffron); transform: translateY(-2px); }
+    .donate-amount {
+      font-family: 'Lora', serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      font-weight: 600;
+    }
+    .donate-label { font-size: 0.72rem; color: #8faec8; margin-top: 0.3rem; letter-spacing: 1px; }
+    .upi-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 0.7rem 1.5rem;
+      border-radius: 6px;
+      color: var(--white);
+      font-size: 0.85rem;
+    }
+    .upi-id-text { color: var(--saffron-light); font-weight: 700; letter-spacing: 1px; }
+    .copy-btn {
+      background: var(--saffron);
+      color: var(--white);
+      border: none;
+      padding: 0.3rem 0.7rem;
+      border-radius: 3px;
+      font-size: 0.72rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+
+    /* ── WHY US ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+    }
+    .why-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .why-card:hover { border-color: var(--saffron); }
+    .why-icon { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+    .why-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
+    .why-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: #4a6580;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+      margin-top: 3rem;
+    }
+    footer strong { color: var(--saffron-light); }
+    footer a { color: var(--saffron-light); text-decoration: none; }
+
+    /* ── MODAL ── */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: var(--white);
+      border-radius: 10px;
+      width: 100%;
+      max-width: 480px;
+      overflow: hidden;
+      animation: popIn 0.25s ease;
+    }
+    @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-head {
+      background: var(--navy);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h3 { color: var(--white); font-size: 0.95rem; }
+    .modal-x { background: none; border: none; color: #8faec8; font-size: 1.3rem; cursor: pointer; }
+    .modal-body { padding: 2rem; text-align: center; }
+    .modal-body .big-icon { font-size: 4rem; margin-bottom: 1rem; display: block; }
+    .modal-body h4 { font-size: 1.1rem; color: var(--navy); margin-bottom: 0.5rem; }
+    .modal-body p { font-size: 0.83rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+    .pay-options { display: flex; flex-direction: column; gap: 0.8rem; }
+    .pay-btn {
+      padding: 0.8rem;
+      border-radius: 6px;
+      border: none;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+    .pay-upi { background: var(--saffron); color: var(--white); }
+    .pay-msg { background: #25d366; color: var(--white); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">🎓 Welcome to Shiksha Anand Class — Quality Education for Every Student</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Shiksha <span>Anand Class</span></div>
+  <ul class="nav-links">
+    <li><a href="#free">Free Notes</a></li>
+    <li><a href="#premium">Premium</a></li>
+    <li><a href="#donate" class="nav-cta">❤️ Donate</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-tag">📚 Pharmacy Study Material</div>
+    <h1>Learn Smarter with <em>Shiksha Anand Class</em></h1>
+    <p>Free & premium pharmacy notes crafted for B.Pharm & D.Pharm students. View online, study better, score higher.</p>
+    <div class="hero-btns">
+      <a href="#free" class="btn btn-saffron">📖 View Free Notes</a>
+      <a href="#premium" class="btn btn-outline">💎 Get Premium Notes</a>
+    </div>
+  </div>
+</div>
+
+<!-- AD SLOT 1 -->
+<div style="padding: 0 1rem;">
+  <div class="ad-slot">
+    <strong>📢 ADVERTISEMENT</strong>
+    Paste your Google AdSense code here — earnings start once approved!
+  </div>
+</div>
+
+<!-- WHY US -->
+<div class="section">
+  <div style="text-align:center; margin-bottom:2rem;">
+    <div class="sec-label">⭐ Why Choose Us</div>
+    <div class="sec-title">Everything a Student Needs</div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">📖</span>
+      <h4>Easy to Understand</h4>
+      <p>Simple language notes made for every level of student</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🆓</span>
+      <h4>Free Basic Notes</h4>
+      <p>Core topics available for free — no signup needed</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🔒</span>
+      <h4>View Only</h4>
+      <p>Notes are protected — readable online, not downloadable</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">📱</span>
+      <h4>Mobile Friendly</h4>
+      <p>Study anytime on your phone, tablet or computer</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- FREE NOTES SECTION -->
+<div class="section" id="free">
+  <div class="sec-label">🆓 Free Access</div>
+  <div class="sec-title">Free Notes — View Online</div>
+  <p class="sec-sub">These notes are completely free to read online. No download option — view only to protect content.</p>
+  <div class="free-list">
+    <div class="free-item">
+      <span class="free-icon">💊</span>
+      <div class="free-info">
+        <h4>Autonomic Nervous System – Pharmacology</h4>
+        <p>Sympathetic & Parasympathetic | Unit 2 | B.Pharm 3rd Year</p>
+      </div>
+      <span class="free-tag">FREE</span>
+      <button class="view-only-btn" onclick="openView('ANS – Pharmacology')">👁 View</button>
+    </div>
+    <div class="free-item">
+      <span class="free-icon">🧪</span>
+      <div class="free-info">
+        <h4>Dosage Forms – Pharmaceutics</h4>
+        <p>Tablets, Capsules, Syrups | Unit 1 | B.Pharm 1st Year</p>
+      </div>
+      <span class="free-tag">FREE</span>
+      <button class="view-only-btn" onclick="openView('Dosage Forms – Pharmaceutics')">👁 View</button>
+    </div>
+    <div class="free-item">
+      <span class="free-icon">🌿</span>
+      <div class="free-info">
+        <h4>Introduction to Pharmacognosy</h4>
+        <p>Natural Products, Herbal Drugs | Unit 1 | B.Pharm 2nd Year</p>
+      </div>
+      <span class="free-tag">FREE</span>
+      <button class="view-only-btn" onclick="openView('Intro to Pharmacognosy')">👁 View</button>
+    </div>
+    <div class="free-item">
+      <span class="free-icon">🧬</span>
+      <div class="free-info">
+        <h4>Enzyme Kinetics – Biochemistry</h4>
+        <p>Michaelis-Menten, Km, Vmax | Unit 4 | B.Pharm 1st Year</p>
+      </div>
+      <span class="free-tag">FREE</span>
+      <button class="view-only-btn" onclick="openView('Enzyme Kinetics – Biochemistry')">👁 View</button>
+    </div>
+  </div>
+</div>
+
+<!-- AD SLOT 2 -->
+<div style="padding: 0 1rem; max-width:1000px; margin: 0 auto;">
+  <div class="ad-slot">
+    <strong>📢 ADVERTISEMENT</strong>
+    Second AdSense placement — more ads = more earnings for you!
+  </div>
+</div>
+
+<!-- PREMIUM NOTES SECTION -->
+<div class="section" id="premium">
+  <div class="sec-label">💎 Premium</div>
+  <div class="sec-title">Buy Complete Notes</div>
+  <p class="sec-sub">Full chapter-wise notes with diagrams, important questions & exam tips. Pay once, access forever.</p>
+  <div class="notes-grid">
+
+    <div class="note-card">
+      <div class="note-card-top">
+        <span class="note-badge">BESTSELLER</span>
+        <span class="note-emoji">💊</span>
+        <h3>Pharmacology Complete</h3>
+        <p>All units · B.Pharm 3rd & 4th Year</p>
+      </div>
+      <div class="note-card-bottom">
+        <ul class="note-features">
+          <li>All 5 Units covered</li>
+          <li>Important Q&A included</li>
+          <li>Diagrams & charts</li>
+          <li>Exam-ready format</li>
+        </ul>
+        <div class="note-footer">
+          <div class="note-price">₹99 <span>₹199</span></div>
+          <button class="buy-btn" onclick="openBuy('Pharmacology Complete Notes – ₹99')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-card">
+      <div class="note-card-top">
+        <span class="note-emoji">🧪</span>
+        <h3>Pharmaceutics Complete</h3>
+        <p>All units · B.Pharm 1st & 2nd Year</p>
+      </div>
+      <div class="note-card-bottom">
+        <ul class="note-features">
+          <li>Dosage forms explained</li>
+          <li>Formulation notes</li>
+          <li>Previous year questions</li>
+          <li>Short & long answers</li>
+        </ul>
+        <div class="note-footer">
+          <div class="note-price">₹79 <span>₹149</span></div>
+          <button class="buy-btn" onclick="openBuy('Pharmaceutics Complete Notes – ₹79')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-card">
+      <div class="note-card-top">
+        <span class="note-badge">NEW</span>
+        <span class="note-emoji">📦</span>
+        <h3>All Subjects Bundle</h3>
+        <p>Pharmacology + Pharmaceutics + Chemistry + More</p>
+      </div>
+      <div class="note-card-bottom">
+        <ul class="note-features">
+          <li>6 subjects in one pack</li>
+          <li>Best value for money</li>
+          <li>Free updates included</li>
+          <li>WhatsApp support</li>
+        </ul>
+        <div class="note-footer">
+          <div class="note-price">₹249 <span>₹599</span></div>
+          <button class="buy-btn" onclick="openBuy('All Subjects Bundle – ₹249')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- DONATE SECTION -->
+<div class="section" id="donate">
+  <div class="donate-wrap">
+    <h2>Support Shiksha Anand Class ❤️</h2>
+    <p>All free notes are provided from the heart. If these notes helped you pass your exams, please consider a small donation to keep this going!</p>
+    <div class="donate-cards">
+      <div class="donate-card" onclick="openDonate('₹11')">
+        <div class="donate-amount">₹11</div>
+        <div class="donate-label">SMALL HELP</div>
+      </div>
+      <div class="donate-card" onclick="openDonate('₹51')">
+        <div class="donate-amount">₹51</div>
+        <div class="donate-label">THANK YOU</div>
+      </div>
+      <div class="donate-card" onclick="openDonate('₹101')">
+        <div class="donate-amount">₹101</div>
+        <div class="donate-label">BIG SUPPORT</div>
+      </div>
+      <div class="donate-card" onclick="openDonate('₹251')">
+        <div class="donate-amount">₹251</div>
+        <div class="donate-label">CHAMPION</div>
+      </div>
+    </div>
+    <div class="upi-box">
+      📲 UPI: <span class="upi-id-text" id="upiId">yourname@upi</span>
+      <button class="copy-btn" onclick="copyUPI()">COPY</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Shiksha Anand Class</strong> — Free Pharmacy Education for All Students</p>
+  <p style="margin-top:0.5rem;">For notes & support: <a href="#">WhatsApp Us</a> · <a href="#donate">Donate</a> · <a href="#">Privacy Policy</a></p>
+</footer>
+
+<!-- VIEW MODAL -->
+<div class="modal-bg" id="viewModal" onclick="closeModal('viewModal', event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="viewTitle">Note Viewer</h3>
+      <button class="modal-x" onclick="closeModalDirect('viewModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <span class="big-icon">📄</span>
+      <h4 id="viewName">Note Title</h4>
+      <p>This note is in <strong>view-only mode</strong>. On your real website, replace this with a Google Drive PDF embed so students can read but not download.</p>
+      <div style="background:#fef2f2; color:#dc2626; font-size:0.78rem; font-weight:700; padding:0.5rem 1rem; border-radius:4px; display:inline-block;">
+        🚫 Download Disabled — Read Only
+      </div>
+      <p style="margin-top:1rem; font-size:0.75rem; color:#9ca3af;">
+        Embed your PDF using:<br>
+        <code style="background:#f3f4f6; padding:0.3rem 0.5rem; border-radius:3px; font-size:0.72rem; display:block; margin-top:0.4rem;">&lt;iframe src="https://drive.google.com/file/d/FILE_ID/preview" width="100%" height="480"&gt;&lt;/iframe&gt;</code>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- BUY MODAL -->
+<div class="modal-bg" id="buyModal" onclick="closeModal('buyModal', event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>💳 Purchase Notes</h3>
+      <button class="modal-x" onclick="closeModalDirect('buyModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <span class="big-icon">📦</span>
+      <h4 id="buyName">Notes Package</h4>
+      <p>Pay via UPI or WhatsApp us to get your notes delivered instantly!</p>
+      <div class="pay-options">
+        <button class="pay-btn pay-upi" onclick="alert('Send payment to UPI: yourname@upi\n\nAfter payment, WhatsApp us your screenshot!')">📱 Pay via UPI — yourname@upi</button>
+        <button class="pay-btn pay-msg" onclick="alert('Opening WhatsApp...\n\nReplace this with your actual WhatsApp link!')">💬 Order via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openView(name) {
+    document.getElementById('viewName').textContent = name;
+    document.getElementById('viewTitle').textContent = '📄 ' + name;
+    document.getElementById('viewModal').classList.add('open');
+  }
+  function openBuy(name) {
+    document.getElementById('buyName').textContent = name;
+    document.getElementById('buyModal').classList.add('open');
+  }
+  function openDonate(amount) {
+    alert('Thank you for donating ' + amount + '!\n\nSend to UPI: yourname@upi\n\nReplace with your real UPI ID.');
+  }
+  function closeModalDirect(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+  function closeModal(id, e) {
+    if (e.target === document.getElementById(id)) closeModalDirect(id);
+  }
+  function copyUPI() {
+    const upi = document.getElementById('upiId').textContent;
+    navigator.clipboard.writeText(upi).then(() => alert('UPI ID copied: ' + upi));
+  }
+</script>
+</body>
+</html>
